@@ -13,7 +13,7 @@ const ReviewSchema = new Schema({
         required: true,
     },
     reviews: {
-        type: string,
+        type: String,
         required: true,
     },
 });

@@ -12,7 +12,7 @@ var usersRouter = require('./routes/users');
 let customsRouter = require('./routes/customs');
 let todosRouter = require('./routes/todos');
 let movieRouter = require('./routes/movies');
-//let reviewRouter = require('./routes/reviews');
+let reviewRouter = require('./routes/reviews');
 
 var app = express();
 
@@ -39,7 +39,7 @@ app.use('/users', usersRouter);
 app.use('/api/customs', customsRouter);
 app.use('/api/todos', todosRouter);
 app.use('/api/movies', movieRouter);
-//app.use('/api/reviews', reviewRouter);
+app.use('/api/reviews', reviewRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
