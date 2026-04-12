@@ -31,6 +31,12 @@ async function getToDoById(req, res, next)
        });
    }
 }
+async function getAllCompletedTodos(req, res, next) {
+    console.log('ToDo Routers');
+    let todos = await todoService.getAllCompletedTodos();
+    console.log('All todo from db', todos);
+    res.json(todos);
+};
 async function createTodo(req, res, next){
     console.log('ToDo Routers post', req.body);
     try{
@@ -44,8 +50,39 @@ async function createTodo(req, res, next){
         await res.status(400).json({message: err})
     }
 }
+async function updateTodo(req, res, next) {
+    try{
+        let todoId = req.params['id'];
+        console.log('Id',todoId, ' todo ',req.body)
+        const todo = await todoService.updateTodo(todoId,req.body);
+        if(!todo) throw Error('Cannot update todo');
+        await res.status(200).json(todo);
+    }
+    catch(err)
+    {
+        console.log(err);
+        await res.status(400).json({message: err})
+    }
+}
+async function deleteTodo(req, res, next) {
+    try {
+        let todoId = req.params.id;
+        console.log('Id',todoId, 'todo',req.body);
+        const todo = await todoService.deleteTodo(todoId);
+        if(!todo) throw Error('Cannot delete todo');
+        await  res.status(200).json(todo);
+    }
+    catch(err)
+    {
+        console.log(err);
+        await res.status(400).json({message: err})
+    }
+}
 module.exports = {
     getAllTodos,
     getToDoById,
     createTodo,
+    updateTodo,
+    deleteTodo,
+    getAllCompletedTodos,
 };

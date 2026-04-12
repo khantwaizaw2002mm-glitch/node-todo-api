@@ -9,14 +9,34 @@ async function getToDoById(id)
     console.log('get Todo by id',todo);
     return todo;
 }
+async function getAllCompletedTodos()
+{
+    let todos = await Todos.find({
+        completed:true
+    });
+    return todos;
+}
 async function saveTodo(todo)
 {
     let newToDo = new Todos(todo);
     return newToDo.save();
+}
+async function updateTodo(todoId, todo)
+{
+    let updateTodo = await Todos.findByIdAndUpdate(todoId,todo,{new:true});
+    return updateTodo;
+}
+async function deleteTodo(todId)
+{
+    let deleteTodo = await Todos.findByIdAndDelete(todId);
+    return deleteTodo;
 }
 
 module.exports = {
     getAllToDos,
     getToDoById,
     saveTodo,
+    updateTodo,
+    deleteTodo,
+    getAllCompletedTodos,
 }

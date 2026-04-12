@@ -5,8 +5,11 @@ var router = express.Router();
 
 
 router.get('/',todos.getAllTodos);
+router.get('/completed',todos.getAllCompletedTodos);
 router.get('/:id',todos.getToDoById);
 router.post('/',todos.createTodo);
+router.put('/:id',todos.updateTodo);
+router.delete('/:id',todos.deleteTodo);
 /*
 router.get('/download', (req, res,next) => {
     res.download('./public/data.txt');
