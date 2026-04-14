@@ -8,11 +8,13 @@ const mongoose = require('mongoose');
 const {db} = require('./config/database');
 
 var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
+//var usersRouter = require('./routes/users');
 let customsRouter = require('./routes/customs');
 let todosRouter = require('./routes/todos');
 let movieRouter = require('./routes/movies');
 let reviewRouter = require('./routes/reviews');
+let userRouter = require('./routes/users');
+let auth = require('./middleware/auth');
 
 var app = express();
 
@@ -35,11 +37,12 @@ mongoose.connect(db, {
   .catch(err => console.log(err));
 
 app.use('/', indexRouter);
-app.use('/users', usersRouter);
+app.use('/api/users', userRouter);
+
 app.use('/api/customs', customsRouter);
 app.use('/api/todos', todosRouter);
-app.use('/api/movies', movieRouter);
-app.use('/api/reviews', reviewRouter);
+app.use('/api/movies',auth.verifyUserToken,movieRouter);
+app.use('/api/reviews', auth.verifyUserToken,reviewRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

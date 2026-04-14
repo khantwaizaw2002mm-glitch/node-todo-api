@@ -6,7 +6,7 @@ const getAllReview = async () =>{
     return Reviews.find();
 }
 const getReviewById = async (reviewid) =>{
-    return Reviews.findById(reviewid).populate('moivie');
+    return Reviews.findById(reviewid).populate('movie');
 }
 const getReviewByMovieId = async (movieId) =>{
     return Reviews.find({movie:movieId}).populate('movie');
@@ -15,7 +15,7 @@ const saveReview = async (review) =>{
     const newReview = new Reviews({
         movie: mongoose.Types.ObjectId(review.movie),
         rating: review.rating,
-        review: review.review,
+        reviews: review.reviews,
     });
     await newReview.save();
     return newReview.populate('movie');
@@ -26,8 +26,8 @@ const updateReview = async (reviewId,review) =>{
     return updateReview.populate('movie');
 }
 const deleteReview = async (reviewId) =>{
-    const deletedReview = await Reviews.findByIdAndDelete(reviewId);
-    return deletedReview;
+    const deletReview = await Reviews.findByIdAndDelete(reviewId);
+    return deletReview;
 }
 module.exports = {
     getAllReview,
